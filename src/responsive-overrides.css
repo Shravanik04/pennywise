@@ -8,6 +8,11 @@
 .six-chart-empty { position:absolute; inset:18% 8% 28px 65px; display:grid; place-items:center; padding:14px; border:1px dashed #e3e9df; border-radius:8px; background:#ffffffd9; color:#899488; font-size:9px; line-height:1.55; text-align:center; }
 @media(max-width:620px) { .six-chart-empty { left:52px; right:3%; font-size:8px; } }
 .storage-notice { margin:0 0 16px; padding:11px 13px; border:1px solid #e8e5d6; border-radius:9px; background:#fffdf4; color:#746d4f; font-size:10px; line-height:1.55; }
+.business-request-filters { display:flex; flex-wrap:wrap; align-items:flex-end; gap:8px; margin:13px 0 4px; padding:10px; border:1px solid #edf0ea; border-radius:8px; background:#fbfcfa; }
+.business-request-filters label { display:grid; gap:4px; min-width:110px; color:#728074; font-size:9px; }
+.business-request-filters select,.business-request-filters input { width:100%; min-height:34px; padding:6px 8px; border:1px solid #dfe5dc; border-radius:6px; background:#fff; color:#344536; font:inherit; }
+.business-request-filters button { min-height:34px; margin-left:auto; }
+@media(max-width:620px) { .business-request-filters label { flex:1 1 43%; min-width:0; } .business-request-filters button { margin-left:0; } }
 .storage-notice.storage-connected { border-color:#dce9da; background:#f0f7ef; color:#4e7052; }
 .account-label { max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#657265; font-size:10px; }
 .auth-card { max-width:500px; margin:34px auto; padding:25px; }
@@ -419,6 +424,11 @@ input:not([type="checkbox"]):not([type="radio"]),select {
 .settings-field select { width:min(230px,55%); min-height:44px; padding:7px 10px; border:1px solid #e5e9e1; border-radius:8px; background:#fff; color:#354a39; }
 .settings-storage-note { margin:9px 0 0; color:#748075; font-size:14px; line-height:1.5; }
 .settings-error { margin:8px 0 0; color:#a14339; font-size:14px; }
+.bank-import-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 18px; margin:4px 0 12px; }
+.bank-import-columns .settings-field { border-top:0; }
+.personal-bank-history { display:grid; gap:5px; margin-top:18px; padding-top:16px; border-top:1px solid #f0f1eb; }
+.personal-bank-history .settings-card-heading { margin-bottom:5px; }
+.personal-bank-history .import-preview { margin-top:5px; }
 .settings-action-row {
   display:flex;
   align-items:center;
@@ -440,6 +450,7 @@ input:not([type="checkbox"]):not([type="radio"]),select {
   .settings-page-heading h2 { font-size:24px; }
   .settings-action-row { align-items:stretch; flex-direction:column; }
   .settings-action-row button { align-self:flex-start; min-height:44px; }
+  .bank-import-columns { grid-template-columns:1fr; }
   .settings-static-row,.settings-field { align-items:flex-start; flex-direction:column; justify-content:center; gap:7px; padding:10px 0; }
   .settings-field select { width:100%; }
 }

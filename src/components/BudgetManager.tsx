@@ -31,7 +31,7 @@ export default function BudgetManager({ expenses, budgets, onSave, onNotify }: P
   }, [editing, busy])
   const spending = useMemo(() => {
     const totals = new Map<string, number>()
-    expenses.filter((expense) => isCurrentMonth(expense.date)).forEach((expense) => categoryAllocations(expense).forEach(({ category: name, amount }) => totals.set(name, (totals.get(name) ?? 0) + amount)))
+    expenses.filter((expense) => (expense.entryType ?? 'expense') === 'expense' && isCurrentMonth(expense.date)).forEach((expense) => categoryAllocations(expense).forEach(({ category: name, amount }) => totals.set(name, (totals.get(name) ?? 0) + amount)))
     return totals
   }, [expenses])
 

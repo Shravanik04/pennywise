@@ -11,13 +11,14 @@ function answerQuestion(question: string, expenses: ExpenseRecord[], dateFormat:
   const q = question.toLowerCase()
   const month = new Date()
   const label = readableMonth(month)
-  const current = expenses.filter((expense) => isCurrentMonth(expense.date))
-  if (expenses.length === 0) return { title: 'Not enough expense data', value: '—', explanation: 'Save an expense first. Answers here are calculated from your saved expenses; nothing is inferred or generated when there is no history.', rows: [] }
+  const spending = expenses.filter((expense) => (expense.entryType ?? 'expense') === 'expense')
+  const current = spending.filter((expense) => isCurrentMonth(expense.date))
+  if (spending.length === 0) return { title: 'Not enough expense data', value: '—', explanation: 'Save an expense first. Answers here are calculated from your saved expenses; nothing is inferred or generated when there is no history.', rows: [] }
   if (/biggest|largest|most expensive|highest/.test(q)) {
-    const searchPool = /\b(this month|monthly|in october|in january|in february|in march|in april|in may|in june|in july|in august|in september|in november|in december)\b/.test(q) ? current : expenses
+    const searchPool = /\b(this month|monthly|in october|in january|in february|in march|in april|in may|in june|in july|in august|in september|in november|in december)\b/.test(q) ? current : spending
     const biggest = searchPool.reduce<ExpenseRecord | null>((top, expense) => !top || expense.amount > top.amount ? expense : top, null)
     if (!biggest) return { title: `No expenses in ${label}`, value: '—', explanation: 'There are no saved transactions in the selected period, so there is not enough data to calculate a largest expense.', rows: [] }
-    return { title: biggest.merchant, value: currency(biggest.amount), explanation: searchPool === current ? `I compared ${current.length} saved transactions in ${label} and selected the largest receipt total.` : `I compared all ${expenses.length} saved transactions and selected the largest receipt total.`, rows: [`${formatDate(biggest.date, dateFormat)} · ${biggest.category}`] }
+    return { title: biggest.merchant, value: currency(biggest.amount), explanation: searchPool === current ? `I compared ${current.length} saved expenses in ${label} and selected the largest receipt total.` : `I compared all ${spending.length} saved expenses and selected the largest receipt total.`, rows: [`${formatDate(biggest.date, dateFormat)} · ${biggest.category}`] }
   }
   const keywordMap: Array<[RegExp, string[]]> = [
     [/food|restaurant|cafe|dining|eat|coffee/, ['Food & drink']], [/grocer|dmart|supermarket|milk|biscuits?/, ['Groceries']], [/personal care|shampoo|soap|toothpaste/, ['Personal Care']], [/transport|travel|uber|ola|fuel|petrol/, ['Transport']], [/shopping|shop|clothes/, ['Shopping']], [/bill|utility|electricity|internet/, ['Bills']], [/health|medical|pharmacy|medicine/, ['Health']], [/subscription|netflix|spotify/, ['Subscriptions']],
@@ -33,7 +34,7 @@ function answerQuestion(question: string, expenses: ExpenseRecord[], dateFormat:
   const selectedMonth = asksForMonthComparison && !monthNameMatch ? comparisonMonth : requestedMonth
   const targetMonth = `${selectedMonth.getFullYear()}-${String(selectedMonth.getMonth() + 1).padStart(2, '0')}`
   const targetLabel = readableMonth(selectedMonth)
-  const periodExpenses = expenses.filter((expense) => expense.date.slice(0, 7) === targetMonth)
+  const periodExpenses = spending.filter((expense) => expense.date.slice(0, 7) === targetMonth)
   const subset = periodExpenses.filter((expense) => !categoryNames || categoryAllocations(expense).some((allocation) => categoryNames.includes(allocation.category)))
   if (subset.length === 0) return { title: 'Not enough matching expense data', value: '—', explanation: periodExpenses.length ? `No saved expenses match ${categoryNames?.join(', ') ?? 'that question'} in ${targetLabel}.` : `No expenses are saved for ${targetLabel}, so there is not enough data to calculate an answer.` , rows: [] }
   const amount = subset.reduce((sum, expense) => sum + (categoryNames ? categoryAllocations(expense).filter((allocation) => categoryNames.includes(allocation.category)).reduce((sub, allocation) => sub + allocation.amount, 0) : expense.amount), 0)

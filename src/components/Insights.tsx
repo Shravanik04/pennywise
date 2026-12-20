@@ -11,28 +11,29 @@ export default function Insights({ expenses, recurringDecisions, dateFormat, onR
   const month = localMonthKey(now)
   const prevDate = new Date(now.getFullYear(), now.getMonth() - 1, 1)
   const previousMonth = localMonthKey(prevDate)
-  const currentTotals = useMemo(() => monthCategoryTotals(expenses, month), [expenses, month])
-  const previousTotals = useMemo(() => monthCategoryTotals(expenses, previousMonth), [expenses, previousMonth])
-  const currentExpenses = useMemo(() => expenses.filter((expense) => isCurrentMonth(expense.date)), [expenses, month])
+  const spendingExpenses = useMemo(() => expenses.filter((expense) => (expense.entryType ?? 'expense') === 'expense'), [expenses])
+  const currentTotals = useMemo(() => monthCategoryTotals(spendingExpenses, month), [spendingExpenses, month])
+  const previousTotals = useMemo(() => monthCategoryTotals(spendingExpenses, previousMonth), [spendingExpenses, previousMonth])
+  const currentExpenses = useMemo(() => spendingExpenses.filter((expense) => isCurrentMonth(expense.date)), [spendingExpenses, month])
   const activeExpenseDays = useMemo(() => new Set(currentExpenses.map((expense) => expense.date)).size, [currentExpenses])
-  const previousMonthExpenseCount = useMemo(() => expenses.filter((expense) => expense.date.slice(0, 7) === previousMonth).length, [expenses, previousMonth])
+  const previousMonthExpenseCount = useMemo(() => spendingExpenses.filter((expense) => expense.date.slice(0, 7) === previousMonth).length, [spendingExpenses, previousMonth])
   const comparisonReady = currentExpenses.length > 0 && previousMonthExpenseCount > 0
   const categories = useMemo(() => comparisonReady ? [...new Set([...currentTotals.keys(), ...previousTotals.keys()])].map((category) => ({ category, current: currentTotals.get(category) ?? 0, previous: previousTotals.get(category) ?? 0 })).sort((a, b) => b.current - a.current) : [], [currentTotals, previousTotals, comparisonReady])
-  const baselineCount = useMemo(() => expenses.filter((expense) => expense.date.slice(0, 7) !== month).length, [expenses, month])
-  const history = useMemo(() => monthlyHistory(expenses), [expenses])
+  const baselineCount = useMemo(() => spendingExpenses.filter((expense) => expense.date.slice(0, 7) !== month).length, [spendingExpenses, month])
+  const history = useMemo(() => monthlyHistory(spendingExpenses), [spendingExpenses])
   const total = currentExpenses.reduce((sum, expense) => sum + expense.amount, 0)
   const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate()
   const estimateReady = activeExpenseDays >= 3
   const estimate = estimateReady ? Math.round(total / now.getDate() * daysInMonth) : null
-  const recurring = useMemo(() => detectRecurring(expenses), [expenses])
+  const recurring = useMemo(() => detectRecurring(spendingExpenses), [spendingExpenses])
   const largePurchases = useMemo(() => {
-    const history = expenses.filter((expense) => expense.date.slice(0, 7) !== month)
+    const history = spendingExpenses.filter((expense) => expense.date.slice(0, 7) !== month)
     if (history.length < 5) return []
     const amounts = history.map((expense) => expense.amount).sort((a, b) => a - b)
     const median = amounts[Math.floor(amounts.length / 2)]
     const threshold = median * 2
     return currentExpenses.filter((expense) => expense.amount >= threshold).sort((a, b) => b.amount - a.amount).slice(0, 5)
-  }, [expenses, currentExpenses, month])
+  }, [spendingExpenses, currentExpenses, month])
   const confirmed = recurring.filter((item) => recurringDecisions[item.key] === 'confirmed')
   const suggestions = recurring.filter((item) => recurringDecisions[item.key] !== 'confirmed' && recurringDecisions[item.key] !== 'dismissed')
   const decide = async (key: string, decision: RecurringDecision) => {

@@ -1,0 +1,131 @@
+.business-workspace,.reports-page,.privacy-page{display:flex;flex-direction:column;gap:14px;color:#27372e}
+.business-heading,.reports-heading,.privacy-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.business-heading h2,.reports-heading h2,.privacy-heading h2{margin:5px 0;font-size:23px}
+.business-heading p,.reports-heading p,.privacy-heading p{margin:0;color:#7a867b;font-size:12px;line-height:1.55}
+.business-live{display:flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #e8e5d6;border-radius:20px;background:#fffdf4;color:#746d4f;font-size:10px}
+.business-live span{width:7px;height:7px;border-radius:50%;background:#c6964d}
+.business-live.is-live{border-color:#d6e8d8;background:#f2faf2;color:#45704c}
+.business-live.is-live span{background:#4b9b61;box-shadow:0 0 0 3px #4b9b6122}
+.business-message{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid #e8e5d6;border-radius:9px;font-size:11px;line-height:1.5}
+.business-message span{flex:1}
+.business-message.error{border-color:#edc9c4;background:#fff5f3;color:#994b40}
+.business-message.success{border-color:#d6e8d8;background:#f2faf2;color:#45704c}
+.business-message>button:not(.secondary-button){border:0;background:transparent;color:inherit;cursor:pointer}
+.business-notifications,.business-picker,.business-create,.business-form-card,.business-list-card,.report-card,.privacy-card{padding:16px}
+.business-notifications{display:grid;gap:7px;border:1px solid #eadfbf;border-radius:10px;background:#fffaf0;color:#625b45;font-size:11px}
+.business-notifications button{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border:0;border-top:1px solid #eee6d4;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.business-notifications button span{font-size:10px;text-decoration:underline}
+.business-picker{display:flex;align-items:flex-end;gap:12px;padding:12px;border:1px solid #e9eee7;border-radius:10px;background:#fff}
+.business-picker label,.business-form-card label,.business-authorization-modal label{display:grid;gap:6px;color:#59685b;font-size:11px;font-weight:600}
+.business-picker label{min-width:min(360px,100%)}
+.business-picker select,.business-form-card input,.business-form-card select,.business-authorization-modal input,.business-authorization-modal select,.business-authorization-modal textarea,.csv-column-mapping select,.report-period select{width:100%;min-height:38px;padding:8px 10px;border:1px solid #dfe5dc;border-radius:7px;background:#fff;color:#2d3b31;font:inherit}
+.business-picker>.secondary-button{margin-left:auto}
+.business-role-chip,.request-status,.reconciliation-reason{display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;border-radius:20px;background:#eff5ed;color:#547251;font-size:10px;text-transform:capitalize}
+.business-tabs{display:flex;gap:6px;overflow-x:auto;padding:3px 1px;border-bottom:1px solid #e7ece5}
+.business-tabs button{flex:0 0 auto;padding:9px 12px;border:0;border-radius:7px 7px 0 0;background:transparent;color:#738075;font-size:11px;cursor:pointer}
+.business-tabs button.active{background:#eaf3e8;color:#315b3b;font-weight:700}
+.business-two-column,.reports-grid,.business-report-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr);gap:14px;align-items:start}
+.business-form-card h3,.business-list-card h3,.report-card h3,.privacy-card h3{margin:5px 0 7px;font-size:15px}
+.business-form-card>p,.business-section-heading p,.privacy-card p,.reports-heading p{color:#7a867b;font-size:11px;line-height:1.6}
+.business-form-card form{display:grid;gap:11px;margin-top:14px}
+.business-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.business-create{display:grid;grid-template-columns:1.4fr 1.3fr auto;align-items:end;gap:14px;border:1px solid #e9eee7}
+.business-create h3{margin:0 0 5px}
+.business-create p{margin:0;color:#7a867b;font-size:11px;line-height:1.5}
+.business-create label{display:grid;gap:6px;font-size:11px;color:#59685b}
+.business-create input{min-height:38px;padding:8px 10px;border:1px solid #dfe5dc;border-radius:7px}
+.business-loading,.business-empty{display:flex;align-items:center;justify-content:center;gap:10px;min-height:120px;color:#7d897e;font-size:11px}
+.business-empty{flex-direction:column;text-align:center;padding:18px}
+.business-empty b{color:#526354}
+.business-empty p{max-width:380px;margin:0;color:#8a958b;font-size:10px;line-height:1.5}
+.business-gate{display:grid;justify-items:center;gap:12px;padding:36px 22px;text-align:center}
+.business-gate h2{margin:0;font-size:18px}
+.business-gate p{max-width:500px;margin:0;color:#788479;font-size:12px;line-height:1.6}
+.business-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.business-section-heading h3{margin:0}
+.business-section-heading h3 span{color:#849084;font-size:11px}
+.business-section-heading p{margin:5px 0 0}
+.business-request-list,.reconciliation-list,.bank-transaction-list,.business-member-list,.report-activity{display:grid}
+.business-request,.reconciliation-item{display:grid;gap:10px;padding:13px 0;border-bottom:1px solid #edf0ea}
+.business-request:last-child,.reconciliation-item:last-child{border-bottom:0}
+.business-request.qr-highlight{margin:4px -8px;padding:13px 8px;border-radius:8px;background:#f5faef;outline:1px solid #dbead6}
+.business-request-top{display:flex;justify-content:space-between;gap:12px}
+.business-request-top>div{display:grid;gap:4px}
+.business-request-top b{font-size:12px}
+.business-request-top small,.business-decision,.request-muted{color:#7c887e;font-size:10px}
+.request-status.pending{background:#fff4d8;color:#9a7432}
+.request-status.approved{background:#e8f5e9;color:#3e7a4c}
+.request-status.rejected{background:#fff0ee;color:#a04b40}
+.business-request-meta{display:flex;flex-wrap:wrap;gap:6px 12px;color:#758176;font-size:10px}
+.business-request-meta span:first-child{color:#354e3a;font-weight:700}
+.business-decision{display:block}
+.business-request-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.business-request-actions .primary-button,.business-request-actions .secondary-button,.business-form-card .primary-button,.business-form-card .secondary-button{min-height:34px}
+.payment-status{color:#748177;font-size:10px}
+.payment-status.successful{color:#42784a}
+.payment-status.failed{color:#a3483e}
+.qr-review-callout{display:grid;gap:8px;padding:10px;border:1px solid #d9e8d5;border-radius:8px;background:#f5faef;color:#466044;font-size:11px;line-height:1.5}
+.business-authorization-modal{position:relative;display:grid;gap:12px;width:min(460px,calc(100vw - 28px));max-height:90vh;overflow:auto;padding:23px}
+.business-authorization-modal h2{margin:0;font-size:19px}
+.business-authorization-modal p,.business-authorization-modal small{margin:0;color:#758176;font-size:11px;line-height:1.55}
+.business-authorization-modal img{width:180px;height:180px;margin:0 auto;border:1px solid #e8ece6;border-radius:7px}
+.business-modal-close{position:absolute;top:10px;right:10px;border:0;background:transparent;color:#718072;cursor:pointer}
+.business-decision-actions{display:flex;justify-content:flex-end;gap:8px}
+.business-inline-error,.business-inline-warning{margin:8px 0;padding:9px;border-radius:7px;background:#fff3f0;color:#a34e43;font-size:10px;line-height:1.5}
+.business-inline-warning{background:#fff8e7;color:#866d39}
+.business-provider-note,.business-footer-note{margin:0;padding:10px 12px;border:1px solid #e8e5d6;border-radius:8px;background:#fffdf6;color:#766f59;font-size:10px;line-height:1.6}
+.csv-column-mapping{display:grid;gap:9px;margin-top:16px}
+.csv-column-mapping label{display:grid;gap:5px;color:#5f6b61;font-size:10px}
+.import-summary{margin:2px 0;color:#69766b;font-size:10px}
+.import-preview{display:grid;border:1px solid #e9ede7;border-radius:7px;overflow:hidden}
+.import-preview>div{display:grid;grid-template-columns:56px 85px minmax(80px,1fr) auto;gap:8px;align-items:center;padding:7px 8px;border-bottom:1px solid #edf0ea;font-size:9px}
+.import-preview>div:last-child{border-bottom:0}
+.import-preview .duplicate{background:#fff9e9}
+.import-preview .invalid{background:#fff2ef;color:#a24d43}
+.import-preview span:nth-child(3){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.business-provider-note{margin-top:14px}
+.bank-transaction-list>div,.business-member-list>div{display:grid;grid-template-columns:82px minmax(0,1fr) auto;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid #edf0ea;font-size:10px}
+.bank-transaction-list>div span,.business-member-list small{color:#7c887e}
+.bank-transaction-list>div b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bank-transaction-list>div strong{color:#425a45;white-space:nowrap}
+.bank-transaction-list>div small{color:#8a948a;font-size:9px}
+.reconciliation-item{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+.reconciliation-item p{margin:6px 0;color:#526154;font-size:11px;line-height:1.5}
+.reconciliation-item small{color:#839085;font-size:9px}
+.reconciliation-item.resolved{opacity:.7}
+.reconciliation-reason{background:#fff3df;color:#8b6c36}
+.business-stat-grid,.report-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.business-stat-grid>div,.report-stat-grid>.panel{display:grid;gap:7px;padding:13px;border:1px solid #e8ece6;border-radius:9px;background:#fff}
+.business-stat-grid span,.report-stat-grid span{display:flex;align-items:center;gap:6px;color:#7a867b;font-size:10px}
+.business-stat-grid b,.report-stat-grid b{color:#344d39;font-size:19px}
+.business-report-grid{grid-template-columns:1fr 1fr;margin-top:16px}
+.business-report-grid section{padding:12px;border:1px solid #edf0ea;border-radius:8px}
+.business-report-grid h4{margin:0 0 8px;font-size:11px}
+.business-report-grid section>div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #f0f2ed;font-size:10px}
+.business-report-grid section>div:last-child{border-bottom:0}
+.business-report-grid p{color:#7a867b;font-size:10px}
+.business-member-list>div{grid-template-columns:75px minmax(0,1fr) 80px}
+.business-member-list code{overflow:hidden;text-overflow:ellipsis;color:#526354;font-size:9px}
+.business-member-list small{text-align:right}
+.report-period{display:flex;align-items:center;gap:7px;color:#647166;font-size:10px}
+.report-period select{width:auto;min-width:145px}
+.reports-heading,.privacy-heading{align-items:center}
+.report-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.report-stat-grid>.panel{min-height:105px}
+.report-stat-grid small{color:#839085;font-size:9px}
+.reports-grid{grid-template-columns:1fr 1fr}
+.report-category-list>div{display:flex;justify-content:space-between;padding:11px 1px;border-bottom:1px solid #edf0ea;font-size:11px}
+.report-category-list>div:last-child{border-bottom:0}
+.report-activity>div{display:grid;grid-template-columns:52px minmax(0,1fr) 90px auto;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid #edf0ea;font-size:10px}
+.report-activity>div span,.report-activity>div small{color:#7c887e;font-size:9px}
+.report-activity>div b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.report-activity>div strong{white-space:nowrap;color:#9a594c}
+.report-activity>div strong.income-value{color:#478151}
+.privacy-heading>svg{color:#5d835d}
+.privacy-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.privacy-card>svg{color:#5d835d}
+.privacy-card p{margin:8px 0 0}
+.entry-type-tag{margin-left:5px;color:#799078;font-size:8px;font-style:normal;text-transform:uppercase}
+.expense-summary-strip .summary-note span{line-height:1.35}
+@media(max-width:900px){.business-two-column,.reports-grid{grid-template-columns:1fr}.business-create{grid-template-columns:1fr 1fr}.business-create>div{grid-column:1/-1}.business-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.business-heading,.reports-heading,.privacy-heading{align-items:flex-start;flex-direction:column}.business-live{align-self:flex-start}.business-picker{align-items:stretch;flex-wrap:wrap}.business-picker label{flex:1 1 100%;min-width:0}.business-picker>.secondary-button{margin-left:0}.business-create{grid-template-columns:1fr}.business-create>div{grid-column:auto}.business-form-grid,.business-report-grid,.privacy-grid{grid-template-columns:1fr}.business-section-heading{align-items:flex-start;flex-direction:column}.business-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.report-stat-grid{grid-template-columns:1fr}.report-stat-grid>.panel{min-height:0}.report-period{width:100%;flex-wrap:wrap}.report-period select{flex:1}.reconciliation-item{grid-template-columns:1fr}.import-preview>div{grid-template-columns:42px 72px minmax(60px,1fr) auto;gap:5px;padding:7px 5px;font-size:8px}.report-activity>div{grid-template-columns:46px minmax(0,1fr) auto}.report-activity>div small{display:none}.business-authorization-modal{padding:20px}.business-tabs button{padding:9px 8px;font-size:10px}}

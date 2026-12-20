@@ -1,4 +1,4 @@
-import { BookOpen, CircleHelp, Copy, FileText, LockKeyhole, Mail, ScanLine } from 'lucide-react'
+import { BookOpen, Building2, CircleHelp, Copy, FileText, LockKeyhole, Mail, ScanLine } from 'lucide-react'
 import { useState } from 'react'
 
 type Props = { cloudMode: boolean }
@@ -10,6 +10,7 @@ const supportMailto = `mailto:${supportEmail}?subject=${encodeURIComponent(suppo
 const sections = [
   { id: 'getting-started', label: 'Getting started', icon: BookOpen },
   { id: 'receipt-scanning', label: 'Receipt scanning', icon: ScanLine },
+  { id: 'business-workflows', label: 'Business workflows', icon: Building2 },
   { id: 'account-sync', label: 'Account and sync', icon: LockKeyhole },
   { id: 'privacy-data', label: 'Privacy and data', icon: FileText },
   { id: 'troubleshooting', label: 'FAQs and troubleshooting', icon: CircleHelp },
@@ -56,21 +57,33 @@ export default function HelpSupport({ cloudMode }: Props) {
 
     <section className="panel help-card" id="account-sync">
       <div className="help-section-heading"><LockKeyhole size={19}/><h3>Account and sync</h3></div>
-      {cloudMode ? <p>This app is configured for Supabase. Sign up or log in from the sign-in form. If sign-up asks for email confirmation, open the email link before logging in. Use Forgot password? to request a reset link. To log out, open the profile menu. When signed in, the Supabase connection banner reports whether account data access and live updates are connected.</p> : <p>Supabase is not configured in this build, so Pennywise is in browser-local mode. No account login or cross-device sync is available. The app displays a notice when cloud configuration is missing or invalid.</p>}
+      {cloudMode ? <p>This app is configured for the Pennywise FastAPI backend. Sign up or log in from the sign-in form. Use Forgot password? to request a reset email; server-side SMTP must be configured. To log out, open the profile menu. The connection banner reports API, live-update, and offline-sync status.</p> : <p>The FastAPI backend is not configured in this build, so Pennywise is in browser-local mode. Personal expenses and budgets continue to work, but account login, business features, server receipts, and cross-device sync require the API.</p>}
       <ul className="help-list">
-        <li>In cloud mode, expense details and monthly budgets are stored in the signed-in Supabase account. Receipt files, date-format preferences, and recurring-suggestion decisions stay in this browser.</li>
+        <li>When signed in, the database configured behind FastAPI is the source of truth for personal expenses, budgets, and business data. The browser keeps an account-specific IndexedDB cache and queues offline edits; version conflicts are shown instead of overwriting newer server data. PostgreSQL enables live updates; SQLite development mode does not. Date-format preferences and recurring-suggestion decisions stay in this browser.</li>
         <li>In browser-local mode, expenses, budgets, receipt files, preferences, and recurring-suggestion decisions are stored in this browser using IndexedDB. They do not sync to another browser or device.</li>
-        <li>If account tables are missing, the project’s included migration at <code>supabase/migrations/20261028000000_create_expenses.sql</code> must be applied to the configured Supabase project. Check the dashboard’s connection banner for database or live-update errors.</li>
-        <li>Email confirmation and password-reset links return to the app’s current site address. If a link fails, ask the project owner to allow that address in Supabase Authentication URL configuration, then request a new link.</li>
+        <li>New backend tables are managed with Alembic. The previous Supabase schema is retained only as a read-only migration source; the frontend no longer connects to Supabase.</li>
+        <li>Password-reset links return to the configured frontend origin. If you did not receive an email, ask the operator to check server-side SMTP settings. Never share a password or reset link.</li>
+      </ul>
+    </section>
+
+    <section className="panel help-card" id="business-workflows">
+      <div className="help-section-heading"><Building2 size={19}/><h3>Business workflows</h3></div>
+      <p>Business features require a signed-in Pennywise API account. Business requests, imports, and reconciliation work with the configured database; PostgreSQL is required for live updates. Create a business to become its owner, then invite managers or employees using configured server-side email. Employees and managers can submit requests; only owners can approve or reject them.</p>
+      <ul className="help-list">
+        <li>Approval authorization uses a request-specific, hashed, single-use application code delivered to the owner’s email and a short-lived QR reference. Approval is unavailable until SMTP is configured. Never enter a bank-issued OTP, UPI PIN, or banking password.</li>
+        <li>Signed-in users can preview and import personal bank-statement CSV files from Settings; business owners and managers can import business statements. No direct bank connection is configured. Review reconciliation findings and proposed links before resolving them.</li>
+        <li>Reconciliation also highlights exact same-person request duplicates and amounts over three times the category median when there are at least three earlier approved requests. These are heuristics for human review, not conclusions.</li>
+        <li>Payment initiation, provider callbacks, and direct bank aggregation are unavailable until a real provider and verified server-side adapter are configured. No payment success is simulated.</li>
       </ul>
     </section>
 
     <section className="panel help-card" id="privacy-data">
       <div className="help-section-heading"><FileText size={19}/><h3>Privacy and data</h3></div>
-      <p>{cloudMode ? 'Expense details and budgets are held in Supabase for the signed-in account; receipt files and browser preferences remain on this device.' : 'Expenses, budgets, receipt files, and browser preferences are held in IndexedDB on this device.'} Pennywise does not upload receipt files to Supabase.</p>
+      <p>{cloudMode ? 'Personal expense details and budgets are held in the database configured for the Pennywise API. Confirmed receipt files are stored privately by the backend; browser preferences remain on this device.' : 'Expenses, budgets, receipt files, and browser preferences are held in IndexedDB on this device.'} Receipt OCR runs in your browser and nothing is saved before you confirm the reviewed fields.</p>
       <ul className="help-list">
         <li>To export expenses, open Settings and choose Download expense CSV. The app asks for confirmation; receipt files are not included. In cloud mode, wait until account data has loaded before exporting.</li>
-        <li>To remove browser-stored data, open Settings and choose Clear browser data, then confirm. In local-only mode this clears browser expenses and budgets too. In cloud mode it removes this browser’s local data, including receipt files and preferences, but does not delete Supabase expenses or budgets.</li>
+        <li>To remove browser-stored data, open Settings and choose Clear browser data, then confirm. In local-only mode this clears browser expenses and budgets. In signed-in mode it removes this browser’s cache, queued changes, receipt copies, and preferences, but does not delete server records.</li>
+        <li>There is no banking connection to revoke in this build. If a consent-based provider is configured later, revoke access using that provider’s consent settings.</li>
       </ul>
     </section>
 
@@ -79,8 +92,8 @@ export default function HelpSupport({ cloudMode }: Props) {
       <div className="help-faqs">
         <details><summary>OCR missed or misread receipt details. What should I do?</summary><p>Use a clearer, well-lit, upright image or a supported PDF, then review and edit every suggested field before saving. You can also add the expense manually.</p></details>
         <details><summary>Why is my expense not appearing?</summary><p>Check that you completed the review confirmation. In cloud mode, confirm you are signed into the account where it was saved and wait for the connection banner to verify data access. In local mode, use the same browser and device where the expense was saved. Check the Expenses page’s filters as well.</p></details>
-        <details><summary>I did not receive or cannot open a login or email link.</summary><p>Check the email address and spam folder, and request a fresh confirmation or password-reset link. These links return to the app’s current address, which must be allowed in Supabase Authentication URL configuration. Never share your password or a private login link.</p></details>
-        <details><summary>Why is Supabase sync unavailable?</summary><p>Cloud mode requires both VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to be configured correctly. If the connection banner reports a database error, the project owner should check the included database migration, project availability, and Supabase policies. Do not share keys or account credentials when asking for help.</p></details>
+        <details><summary>I did not receive a password reset or invitation email.</summary><p>Check your spam folder and ask the Pennywise operator to verify server-side SMTP settings. Never share your password, application approval code, or private reset link.</p></details>
+        <details><summary>Why is account sync unavailable?</summary><p>Check that VITE_API_BASE_URL points to the FastAPI service, the backend is reachable, its database migrations have been applied, and CORS allows the exact frontend origin. Do not share access tokens, database URLs, or other credentials.</p></details>
       </div>
     </section>
 
@@ -89,7 +102,7 @@ export default function HelpSupport({ cloudMode }: Props) {
       <p>Need a hand? Email us at <a className="help-contact-address" href={supportMailto}>{supportEmail}</a></p>
       <div className="help-contact-actions"><a className="primary-button help-email-button" href={supportMailto}><Mail size={17}/> Contact support</a><button className="secondary-button" type="button" onClick={() => void copyEmail()}><Copy size={16}/> Copy email address</button></div>
       <p className="help-copy-status" role="status" aria-live="polite">{copyStatus}</p>
-      <p className="help-contact-reminder">Do not include passwords, Supabase keys, or other secrets in your message.</p>
+      <p className="help-contact-reminder">Do not include passwords, API tokens, database URLs, or other secrets in your message.</p>
     </section>
   </section>
 }

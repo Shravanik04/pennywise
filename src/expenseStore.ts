@@ -6,6 +6,7 @@ export type ExpenseRecord = {
   date: string
   amount: number
   category: string
+  entryType?: 'expense' | 'income'
   items: ReceiptItem[]
   tax: number | null
   subtotal: number | null
@@ -14,6 +15,7 @@ export type ExpenseRecord = {
   icon: string
   tone: string
   createdAt: number
+  serverVersion?: number
 }
 
 const DATABASE = 'pennywise-local'
@@ -30,7 +32,7 @@ export const subscribeToStorageChanges = (onChange: () => void) => {
   return () => changes.removeEventListener('message', onChange)
 }
 
-export type MonthlyBudget = { id: string; category: string; limit: number }
+export type MonthlyBudget = { id: string; category: string; limit: number; serverVersion?: number }
 export type DateFormat = 'd-mmm-yyyy' | 'dd/mm/yyyy' | 'yyyy-mm-dd'
 export type AppPreferences = { dateFormat: DateFormat }
 export const DEFAULT_PREFERENCES: AppPreferences = { dateFormat: 'd-mmm-yyyy' }
@@ -39,11 +41,13 @@ const PREFERENCES_KEY = 'app-preferences'
 function getDatabase() {
   if (!('indexedDB' in window)) return Promise.reject(new Error('This browser does not support local receipt storage.'))
   databasePromise ??= new Promise((resolve, reject) => {
-    const request = indexedDB.open(DATABASE, 3)
+    const request = indexedDB.open(DATABASE, 4)
     request.onupgradeneeded = () => {
       if (!request.result.objectStoreNames.contains(STORE)) request.result.createObjectStore(STORE, { keyPath: 'id' })
       if (!request.result.objectStoreNames.contains(RECEIPTS)) request.result.createObjectStore(RECEIPTS, { keyPath: 'id' })
       if (!request.result.objectStoreNames.contains(META)) request.result.createObjectStore(META)
+      if (!request.result.objectStoreNames.contains('account-cache')) request.result.createObjectStore('account-cache', { keyPath: 'key' })
+      if (!request.result.objectStoreNames.contains('pending-sync')) request.result.createObjectStore('pending-sync', { keyPath: 'key' })
     }
     request.onsuccess = () => resolve(request.result)
     request.onerror = () => reject(request.error ?? new Error('Could not open local expense storage.'))
@@ -88,6 +92,7 @@ const isValidExpense = (value: unknown): value is ExpenseRecord => {
   return typeof expense.id === 'string' && typeof expense.merchant === 'string' && typeof expense.date === 'string'
     && /^\d{4}-\d{2}-\d{2}$/.test(expense.date) && Number.isFinite(expense.amount) && Number(expense.amount) > 0
     && typeof expense.category === 'string' && Array.isArray(expense.items)
+    && (expense.entryType === undefined || expense.entryType === 'expense' || expense.entryType === 'income')
     && expense.items.every((item) => item && typeof item.id === 'string' && typeof item.name === 'string' && typeof item.category === 'string' && Number.isFinite(item.price))
     && (expense.tax === null || Number.isFinite(expense.tax)) && (expense.subtotal === null || Number.isFinite(expense.subtotal))
     && typeof expense.icon === 'string' && typeof expense.tone === 'string' && Number.isFinite(expense.createdAt)
