@@ -49,6 +49,30 @@ Copy-Item .env.example .env
 
 Set `DATABASE_URL` in `backend\.env` before applying migrations. SQLite supports local account data, business workflows, CSV imports, and private receipt uploads. PostgreSQL is required for authenticated live updates (SSE). Stop either foreground service with `Ctrl+C`.
 
+### Enable local PostgreSQL live updates
+
+The backend defaults to SQLite. To use PostgreSQL locally, create a dedicated role and an empty database from SQL Shell (psql) or pgAdmin:
+
+```sql
+CREATE ROLE pennywise_app WITH LOGIN PASSWORD 'replace-with-a-local-password';
+CREATE DATABASE pennywise OWNER pennywise_app;
+```
+
+In `backend\.env`, set `DATABASE_URL` to the new database. Replace the placeholder with your password URL-encoded; keep the real value in this ignored local file only:
+
+```dotenv
+DATABASE_URL=postgresql+psycopg://pennywise_app:<url-encoded-password>@127.0.0.1:5432/pennywise
+```
+
+From `backend/`, create the schema and restart FastAPI:
+
+```powershell
+..\.venv\Scripts\python.exe -m alembic upgrade head
+..\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
+```
+
+The PostgreSQL database is separate and starts empty. Changing `DATABASE_URL` does not copy accounts, expenses, budgets, business records, or receipt files from `backend\pennywise.db`; those remain in SQLite. Do not switch databases if you need that data until a reviewed SQLite-to-PostgreSQL migration is available. The existing `scripts/migrate_supabase.py` handles legacy Supabase bundles, not SQLite files. After configuring PostgreSQL, verify `/ready` and the app's live-updates status.
+
 Build the frontend with `npm run build`.
 
 ## Backend configuration
